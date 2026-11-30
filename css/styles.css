@@ -1,0 +1,37 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, black, rgb(0, 0, 56));
+}
+
+#nieve {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+h1 {
+  color: white;
+  font-family: 'Brush Script MT', Times New Roman, cursive;
+  font-size: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+
+p {
+  color: white;
+  font-family: 'Times New Roman', cursive, Brush Script MT;
+  font-size: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
