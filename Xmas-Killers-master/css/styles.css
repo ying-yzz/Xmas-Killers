@@ -1,0 +1,97 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(to bottom, black, rgb(0, 0, 56));
+    padding: 20px 12px;
+    overflow-x: hidden;
+}
+
+#nieve {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+h1 {
+    color: white;
+    font-family: 'Brush Script MT', 'Times New Roman', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+p {
+    color: white;
+    font-family: 'Courier New', monospace;
+    font-size: clamp(0.95rem, 2.5vw, 1.25rem);
+    text-align: center;
+    margin-bottom: clamp(24px, 6vh, 60px);
+}
+
+.calendario {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.calendario button {
+    width: clamp(38px, 11vw, 55px);
+    height: clamp(38px, 11vw, 55px);
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+.calendario .fila-tronco button {
+    background-color: #4D301B;
+    color: white;
+}
+
+.calendario .fila5 button {
+    background-color: #06402B;
+    color: white;
+}
+
+.calendario .fila4 button {
+    background-color: #006400;
+    color: white;
+}
+
+.calendario .fila3 button {
+    background-color: #228B22;
+    color: white;
+}
+
+.calendario .fila2 button {
+    background-color: #008000;
+    color: white;
+}
+
+.calendario .fila1 button {
+    background-color: #32CD32;
+    color: white;
+}
+
+.calendario .fila-estrella button {
+    background-color:rgb(235, 235, 27););
+    color: white;
+}
+
+@media (max-width: 500px) {
+    .calendario {
+        gap: 6px;
+    }
+}
