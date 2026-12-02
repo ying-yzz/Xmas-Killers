@@ -20,6 +20,12 @@ body {
     pointer-events: none;
 }
 
+@keyframes nieve {
+    to{
+        tansform: translateY(100Svh);
+    }
+}
+
 h1 {
     color: white;
     font-family: 'Brush Script MT', 'Times New Roman', cursive;
