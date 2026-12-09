@@ -19,7 +19,7 @@ body {
     pointer-events: none;
 }
 
-h1 {
+#titulo {
     color: white;
     font-family: 'Brush Script MT', 'Times New Roman', cursive;
     font-size: clamp(2rem, 6vw, 3rem);
@@ -186,7 +186,6 @@ p {
   pointer-events: none;
 }
 
-
 #suelo-nieve {
     position: fixed;
     bottom: 0;
@@ -201,14 +200,139 @@ p {
     pointer-events: none;
 }
 
-#hola {
-    position: fixed;
-   top: 50%;
-   left: 50%;
-   transform: translate(-50%, -50%);
-   background-color: rgba(0, 166, 255, 0.8);
+.modal.oculto,
+.oculto {
+    display: none;
 }
 
-#cerrar {
+.modal-contenido,
+.receta,
+#c1,
+#carta,
+#hola {
+    position: fixed;
+    top: 50%;
     left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 40px);
+    max-width: 550px;
+    max-height: 85vh;
+    min-height: 220px;
+    overflow-y: auto;
+    padding: 28px 32px;
+    padding: 42px 32px 28px 32px;
+    border-radius: 14px;
+
+}
+
+.modal-contenido,
+#hola {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('/assets/fondo-regalo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.receta,
+#c1,
+#carta {
+    background-color: white;
+    color: black;
+}
+
+*/Arrastrar y destruir el regalo con el ratón*/
+#hola {
+    user-select: none;
+    cursor: grab;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('../assets/fondo-regalo.jpg');
+}
+
+#hola:active {
+    cursor: grabbing;
+}
+
+#hola.arrastrando {
+    transition: none;
+}
+
+
+#hola.destruyendo {
+    transition: transform 0.35s ease-in, opacity 0.35s ease-in;
+    opacity: 0;
+}
+
+
+#burbuja-deslizar {
+    position: fixed;
+    top: 30%;
+    left: 16%;
+    background: #1e293b;
+    color: yellow;
+    border: 2px solid yellow;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-family: 'Times New Roman', Arial;
+    font-size: 0.95rem;
+    font-weight: bold;
+    z-index: 2000;
+    pointer-events: none;
+    animation: flotarBurbuja 2s ease-in-out infinite alternate;
+}
+
+@keyframes flotarBurbuja {
+    from { transform: translate(-50%, 0px); }
+    to   { transform: translate(-50%, -6px); }
+}
+
+.mitad-rota {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: calc(100% - 40px);
+    max-width: 550px;
+    max-height: 85vh;
+    padding: 42px 32px 28px 32px;
+    border-radius: 14px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('/assets/fondo-regalo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
+    z-index: 1500;
+    pointer-events: none;
+    overflow: hidden;
+    transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.55s ease;
+}
+
+.mitad-izquierda {
+    clip-path: polygon(
+        0% 0%, 50% 0%, 47% 15%, 52% 30%, 48% 45%, 53% 60%, 47% 75%, 51% 90%, 50% 100%, 0% 100%
+    );
+    transform: translate(-50%, -50%);
+}
+
+.mitad-derecha {
+    clip-path: polygon(
+        50% 0%, 100% 0%, 100% 100%, 50% 100%, 51% 90%, 47% 75%, 53% 60%, 48% 45%, 52% 30%, 47% 15%
+    );
+    transform: translate(-50%, -50%);
+}
+
+.mitad-izquierda.romper {
+    transform: translate(calc(-50% - 160px), calc(-50% + 90px)) rotate(-18deg) scale(0.85);
+    opacity: 0;
+}
+
+.mitad-derecha.romper {
+    transform: translate(calc(-50% + 160px), calc(-50% + 90px)) rotate(18deg) scale(0.85);
+    opacity: 0;
+}
+
+body.bloqueo-seleccion,
+body.bloqueo-seleccion * {
+    user-select: none;
+    -webkit-user-select: none;
 }
