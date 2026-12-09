@@ -57,6 +57,105 @@
             <button class="dia" data-dia="1">1</button>
             <button class="dia" data-dia="12">12</button>
         </div>
+        
+        <dialog id = "hola"></dialog>
+
+        <div main class="receta" hidden>
+            <div id = "receta1">
+            <h1> Pure de patatas</h1>
+            <p>Ingredientes:</p>
+            <ol>
+                <li> patatas</li>
+                <li> amoniaco</li>
+                <li> el ancla del titanic</li>
+            </ol>
+            <p>Pasos:</p>
+            <ol>
+                <li> aplastar las patatas</li>
+                <li> mezclar con el ancla del titanic (puede que haya que cortarlo primero)</li>
+                <li> añadir amoniaco y remover hasta que quede esponjoso</li>
+                <li> Disfrutar :D</li>
+            </ol>
+            </div>
+            <div id = "receta2">
+            <h1> Arroz al horno</h1>
+            <p>Ingredientes:</p>
+            <ol>
+                <li> arroz</li>
+                <li> aguacate</li>
+                <li> 1T de tomate</li>
+            </ol>
+            <p>Pasos:</p>
+            <ol>
+                <li> asar el arroz</li>
+                <li> añadir todo el tomate</li>
+                <li> asar el aguacate y añadirlo</li>
+                <li> Disfrutar :D</li>
+            </ol>
+            </div>
+        </div>
+
+        <div id = "c1" hidden>
+            <h1> Sabias que?</h1>
+            <p>Las lechuzas tienen las patas largas, solo que su plumaje las
+                hace parecer más pequeñas
+            </p>
+        </div>
+
+        <div id = "carta" hidden>
+            <h1> ¡Cuestionario de Papa Noel!</h1>
+            <p> Dependiendo de a cuantas preguntas respondas bien y que decidas pedir
+                recibiras un regalo o carbon. Suerte!</p>
+                <p>Pregunta 1: Quien es el autor de Don Quijote de la Mancha?</p>
+                <select class="pregunta">
+                    <option>...</option>
+                    <option value="wrong">Homero</option>
+                    <option value="wrong">William Shakespeare</option>
+                    <option value="correct">Miguel de Cervantes</option>
+                    <option value="wrong">J.K. Rowling</option>
+                </select>
+
+                <p>Pregunta 2: Cual es el nombre del reno de nariz roja de Papa Noel?</p>
+                <select class="pregunta">
+                    <option>...</option>
+                    <option value="correct">Rodolfo</option>
+                    <option value="wrong">Bambi</option>
+                    <option value="wrong">Relampago</option>
+                    <option value="wrong">Centella</option>
+                </select>
+
+                <p>Pregunta 3: Cual es la capital de Estados Unidos?</p>
+                <select class="pregunta">
+                    <option>...</option>
+                    <option value="wrong">Nueva York</option>
+                    <option value="correct">Washington D.C</option>
+                    <option value="wrong">Canada</option>
+                    <option value="wrong">Madrid</option>
+                </select>
+
+                <p>Pregunta 4: Cual de estas peliculas NO sale Papa Noel?</p>
+                <select class="pregunta">
+                    <option>...</option>
+                    <option value="wrong">Cronicas de Navidad</option>
+                    <option value="wrong">Klaus</option>
+                    <option value="wrong">Noche de paz</option>
+                    <option value="correct">Bronca Navidad</option>
+                </select>
+
+                <p>Pregunta 5: Que día se celebra Nochevieja</p>
+                <select class="pregunta">
+                    <option>...</option>
+                    <option value="wrong">25</option>
+                    <option value="wrong">24</option>
+                    <option value="correct">31</option>
+                    <option value="wrong">6</option>
+                </select>
+                <br>
+                    <label> Que quieres para esta Navidad?</label>
+                        <input type="text" class="regalo" required>
+                    <br>
+                        <button class="comprobar" type="button">Comprobar</button>
+        </div>
     </main>
 
     <div id="modal-sorpresa" class="modal oculto">
@@ -88,7 +187,6 @@
 
 
     <script src="js/main.js"></script>
- 
 </body>
 
 </html>
