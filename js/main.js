@@ -89,6 +89,12 @@ for (var i = 0; i < algo.length; i++) {
                 dialogo.hidden = false;
                 dialogo.showModal();
                 break;
+            case "9":
+                var c = document.getElementById("c1");
+                dialogo.innerHTML = c.innerHTML;
+                dialogo.hidden = false;
+                dialogo.showModal();
+                break;
             case "14":
                 var patata = document.createElement("img");
                 patata.src = "assets/Meme1.jpeg";
