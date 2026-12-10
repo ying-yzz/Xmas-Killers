@@ -334,8 +334,10 @@ document.addEventListener("click", function(e) {
 
 for (var i = 0; i < algo.length; i++) {
     algo[i].addEventListener("click", function() {
+        dialogo.classList.remove("modo-carta");
         switch (this.getAttribute("data-dia")) {
             case "1":
+                dialogo.classList.add("modo-carta");
                 dialogo.innerHTML = cuestionario.innerHTML;
                 abrirDialogoLimpio();
                 break;

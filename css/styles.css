@@ -366,36 +366,45 @@ body.bloqueo-seleccion * {
     margin-bottom: 18px;
 }
 
+.cabeza-postal,
+.postal-header {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
 .sello-box {
     display: flex;
     align-items: center;
     gap: 6px;
-    background: #87b5a1;
-    padding: 6px;
-    border: 3px dashed #fcfaf2;
+    background: transparent;
+    padding: 0px;
+    border: none;
+    flex-shrink: 0;
 }
 
 .sello-icono {
-    font-size: 1.9rem;
-    background: white;
-    padding: 2px 6px;
+    width: 120px;
+    height: auto;
+    flex-shrink: 0;
 }
 
-.matasellos-circulo {
-    font-size: 0.6rem;
-    font-weight: bold;
-    color: #b8860b;
-    border: 2px solid #b8860b;
-    border-radius: 50%;
-    padding: 5px;
-    text-align: center;
-    line-height: 1.1;
+.sello-icono img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
 }
 
+
+.cabeza-postal h2,
 .postal-header h2 {
     color: #d94e34;
     font-size: clamp(1.2rem, 3vw, 1.75rem);
-    text-align: right;
+    text-align: left;
 }
 
 .postal-linea {
@@ -566,4 +575,19 @@ body.bloqueo-seleccion * {
     margin-top: 12px;
     border-top: 2px solid #e2e8f0;
     padding-top: 6px;
+}
+
+.postal-papa-noel .btn-comprobar-carta,
+.postal-papa-noel .btn-descargar-pdf {
+    width: 35%;          
+    height: auto;     
+    padding: 12px 20px;
+    margin: 12px auto;
+    display: block;
+}
+
+#hola.modo-carta {
+    background-image: none;
+    background-color: transparent;
+    padding: 0;
 }

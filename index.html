@@ -88,71 +88,62 @@
                 hace parecer más pequeñas
             </p>
         </div>
+        <!--Cambios realizados-->
+        <div id="carta" hidden>
+            <div class="postal-papa-noel">
+                <div class="postal-header">
+                    <div class="sello-box">
+                        <div class="sello-icono"> <img src="assets/sello-santa.png" alt="Sello"> </div>
+                    </div>
+                    <h2>QUERIDO PAPÁ NOEL:</h2>
+                </div>
 
-        <!-- Sustituye tu antiguo <div id="carta" hidden> por este -->
-<div id="carta" hidden>
-    <div class="postal-papa-noel">
-        <!-- Cabecera con Sello Polar Express y Título -->
-        <div class="postal-header">
-            <div class="sello-box">
-                <span class="sello-icono">🎅</span>
-                <div class="matasellos-circulo">POLAR<br>EXPRESS<br>MAIL</div>
+                <div class="postal-linea">
+                    <label>MI NOMBRE ES:</label>
+                    <input type="text" class="carta-nombre" maxlength="100" placeholder="Escribe tu nombre...">
+                </div>
+
+                <div class="postal-linea postal-doble">
+                    <label>TENGO</label>
+                    <input type="number" class="carta-edad" min="1" max="120">
+                    <label>AÑOS. VIVO EN:</label>
+                    <input type="text" class="carta-ciudad" maxlength="50" placeholder="Tu ciudad...">
+                </div>
+
+                <div class="postal-comportamiento">
+                    <p>ESTE AÑO ME HE PORTADO....</p>
+                    <div class="postal-checks">
+                        <label class="check-verde">
+                            MUY BIEN
+                            <input type="radio" name="portado-carta" value="Muy bien">
+                        </label>
+                        <label class="check-amarillo">
+                            UNAS VECES BIEN, OTRAS REGULAR
+                            <input type="radio" name="portado-carta" value="Unas veces bien, otras regular">
+                        </label>
+                        <label class="check-rojo">
+                            MAL
+                            <input type="radio" name="portado-carta" value="Mal">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="zona-preguntas-navidad oculto">
+                    <h3> ¡Test de Papá Noel! </h3>
+                    <div class="lista-preguntas-dinamica"></div>
+                </div>
+
+                <div class="postal-deseos">
+                    <label>ME GUSTARÍA QUE ME TRAJERAS...</label>
+                    <textarea class="carta-deseos" rows="5" maxlength="350" placeholder="Escribe aquí tus deseos..."></textarea>
+                </div>
+
+                <p class="postal-gracias">¡MUCHAS GRACIAS!</p>
+
+                <button type="button" class="btn-comprobar-carta">Enviar Carta a Papá Noel </button>
+
             </div>
-            <h2>QUERIDO PAPÁ NOEL:</h2>
         </div>
-
-        <!-- Campos de texto sobre líneas doradas -->
-        <div class="postal-linea">
-            <label>MI NOMBRE ES:</label>
-            <input type="text" class="carta-nombre" placeholder="Escribe tu nombre...">
-        </div>
-
-        <div class="postal-linea postal-doble">
-            <label>TENGO</label>
-            <input type="number" class="carta-edad" min="1" max="120">
-            <label>AÑOS. VIVO EN:</label>
-            <input type="text" class="carta-ciudad" placeholder="Tu ciudad...">
-        </div>
-
-        <!-- Casillas de comportamiento (al marcar cualquiera salen las 10 preguntas) -->
-        <div class="postal-comportamiento">
-            <p>ESTE AÑO ME HE PORTADO....</p>
-            <div class="postal-checks">
-                <label class="check-verde">
-                    MUY BIEN
-                    <input type="radio" name="portado-carta" value="Muy bien">
-                </label>
-                <label class="check-amarillo">
-                    UNAS VECES BIEN, OTRAS REGULAR
-                    <input type="radio" name="portado-carta" value="Unas veces bien, otras regular">
-                </label>
-                <label class="check-rojo">
-                    MAL
-                    <input type="radio" name="portado-carta" value="Mal">
-                </label>
-            </div>
-        </div>
-
-        <!-- Aquí se inyectan las 10 preguntas aleatorias al marcar una casilla -->
-        <div class="zona-preguntas-navidad oculto">
-            <h3>🎄 ¡Test de Papá Noel! (10 preguntas aleatorias)</h3>
-            <div class="lista-preguntas-dinamica"></div>
-        </div>
-
-        <!-- Líneas doradas de deseos -->
-        <div class="postal-deseos">
-            <label>ME GUSTARÍA QUE ME TRAJERAS...</label>
-            <textarea class="carta-deseos" rows="3" placeholder="Escribe aquí tus deseos..."></textarea>
-        </div>
-
-        <p class="postal-gracias">¡MUCHAS GRACIAS!</p>
-
-        <button type="button" class="btn-comprobar-carta">Enviar Carta a Papá Noel 🛷</button>
-
-        <!-- Silueta inferior del pueblo -->
-        <div class="postal-pueblo">🏘️🌲🏠🎄🏫🌲🏡</div>
-    </div>
-</div>
     </main>
 
     <div id="modal-sorpresa" class="modal oculto">
