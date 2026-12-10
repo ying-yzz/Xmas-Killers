@@ -160,24 +160,175 @@ window.addEventListener("touchmove", (e) => {
 }, { passive: true });
 window.addEventListener("touchend", terminarDeslizamiento);
 
-document.addEventListener("click", function(e) {
-    if (e.target.classList.contains("comprobar")) {
-        var premio = 0;
-        var respuestas = dialogo.querySelectorAll(".pregunta");
-        for (var i = 0; i < respuestas.length; i++) {
-            if (respuestas[i].value === "correct") premio++;
-        }
-        const inputRegalo = dialogo.querySelector(".regalo");
-        premio += (inputRegalo ? inputRegalo.value.length : 0) / 2;
+// --- BANCO DE PREGUNTAS NAVIDEÑAS ---
+const preguntasNavidad = [
+    { q: "¿Cómo se llama el reno de nariz roja de Papá Noel?", opciones: ["Rodolfo", "Cometa", "Trueno"], correcta: 0 },
+    { q: "¿De qué color era originalmente el traje de San Nicolás?", opciones: ["Azul", "Verde", "Morado"], correcta: 1 },
+    { q: "¿En qué país nació la tradición del árbol de Navidad?", opciones: ["Alemania", "Estados Unidos", "Finlandia"], correcta: 0 },
+    { q: "¿Bajo qué planta dice la tradición que hay que besarse?", opciones: ["Acebo", "Muérdago", "Flor de Pascua"], correcta: 1 },
+    { q: "¿Cuántos renos tiran del trineo de Papá Noel (con Rodolfo)?", opciones: ["7", "9", "12"], correcta: 1 },
+    { q: "¿Qué dulce español se elabora con almendra y miel en Navidad?", opciones: ["Turrón", "Roscón", "Polvorón"], correcta: 0 },
+    { q: "¿Qué regalo llevaron los Reyes Magos junto al oro e incienso?", opciones: ["Mirra", "Plata", "Seda"], correcta: 0 },
+    { q: "¿En qué ciudad de Laponia vive oficialmente Papá Noel?", opciones: ["Helsinki", "Rovaniemi", "Oslo"], correcta: 1 },
+    { q: "¿Qué personaje verde intenta robar la Navidad?", opciones: ["El Grinch", "Scrooge", "Jack Skellington"], correcta: 0 },
+    { q: "¿Qué día se celebra la Nochebuena?", opciones: ["24 de diciembre", "25 de diciembre", "31 de diciembre"], correcta: 0 },
+    { q: "¿Qué día se celebra Nochevieja?", opciones: ["24 de diciembre", "30 de diciembre", "31 de diciembre"], correcta: 2 },
+    { q: "¿Qué ballet navideño compuso Chaikovski?", opciones: ["El Cascanueces", "El Lago de los Cisnes", "Giselle"], correcta: 0 },
+    { q: "¿Qué se come en España en cada campanada de Fin de Año?", opciones: ["12 uvas", "12 pasas", "12 almendras"], correcta: 0 },
+    { q: "¿Cómo se llama el muñeco de nieve de la película Frozen?", opciones: ["Olaf", "Sven", "Kristoff"], correcta: 0 },
+    { q: "¿Qué bebida y comida se suele dejar a Papá Noel en Nochebuena?", opciones: ["Leche y galletas", "Zumo y fruta", "Café y tostadas"], correcta: 0 }
+];
 
-        if (premio >= 6) {
-            dialogo.innerHTML = "<h1>¡Felicidades! Tienes un regalo</h1>";
-            dialogo.appendChild(r);
-        } else {
-            dialogo.innerHTML = "<h1>Qué pena, parece que solo tienes carbón</h1>";
-            dialogo.appendChild(carbon);
+let preguntasActivasCarta = [];
+let datosUltimoPdf = null;
+
+// 1. Al marcar si ha sido bueno, regular o malo, genera 10 preguntas aleatorias
+dialogo.addEventListener("change", function(e) {
+    if (e.target.name === "portado-carta") {
+        const zona = dialogo.querySelector(".zona-preguntas-navidad");
+        const lista = dialogo.querySelector(".lista-preguntas-dinamica");
+        if (!zona || !lista) return;
+
+        // Mezcla y elige 10 al azar
+        preguntasActivasCarta = [...preguntasNavidad]
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 10);
+
+        lista.innerHTML = preguntasActivasCarta.map((item, idx) => `
+            <div class="bloque-pregunta-item">
+                <p>${idx + 1}. ${item.q}</p>
+                ${item.opciones.map((op, opIdx) => `
+                    <label>
+                        <input type="radio" name="resp_nav_${idx}" value="${opIdx}">
+                        ${op}
+                    </label>
+                `).join("")}
+            </div>
+        `).join("");
+
+        zona.classList.remove("oculto");
+    }
+});
+
+// 2. Al pulsar "Enviar Carta a Papá Noel", calcula puntuación y muestra Regalo/Carbón + Botón PDF
+document.addEventListener("click", function(e) {
+    if (e.target.classList.contains("btn-comprobar-carta")) {
+        const nombre = dialogo.querySelector(".carta-nombre")?.value.trim() || "Anónimo";
+        const edad = dialogo.querySelector(".carta-edad")?.value || "?";
+        const ciudad = dialogo.querySelector(".carta-ciudad")?.value.trim() || "Desconocida";
+        const deseos = dialogo.querySelector(".carta-deseos")?.value.trim() || "Sorpresa";
+        const radioPortado = dialogo.querySelector('input[name="portado-carta"]:checked');
+
+        if (!radioPortado) {
+            alert("¡Marca primero cómo te has portado este año para responder las 10 preguntas!");
+            return;
         }
+
+        // Comprueba que las 10 preguntas estén respondidas
+        let aciertos = 0;
+        const historial = [];
+
+        for (let i = 0; i < preguntasActivasCarta.length; i++) {
+            const marcada = dialogo.querySelector(`input[name="resp_nav_${i}"]:checked`);
+            if (!marcada) {
+                alert(`Te falta por responder la pregunta ${i + 1}.`);
+                return;
+            }
+            const elegida = parseInt(marcada.value, 10);
+            const esCorrecta = elegida === preguntasActivasCarta[i].correcta;
+            if (esCorrecta) aciertos++;
+
+            historial.push({
+                pregunta: preguntasActivasCarta[i].q,
+                elegidaTexto: preguntasActivasCarta[i].opciones[elegida],
+                correctaTexto: preguntasActivasCarta[i].opciones[preguntasActivasCarta[i].correcta],
+                esCorrecta
+            });
+        }
+
+        // Decisión: 6 o más aciertos = Bueno (Regalo) | Menos de 6 = Malo (Carbón)
+        const esBueno = aciertos >= 6;
+        const resultadoTexto = esBueno
+            ? "¡Has sido BUENO! Te ha tocado un REGALO"
+            : "¡Has sido MALO! Este año te ha tocado CARBÓN";
+
+        datosUltimoPdf = {
+            nombre,
+            edad,
+            ciudad,
+            deseos,
+            comportamiento: radioPortado.value,
+            aciertos,
+            esBueno,
+            resultadoTexto,
+            historial
+        };
+
+        // Muestra resultado dentro del diálogo manteniendo la mecánica de deslizar para romper
+        dialogo.innerHTML = `
+            <h1>${esBueno ? "🎁 ¡Felicidades, " + nombre + "!" : "🪨 ¡Vaya, " + nombre + "!"}</h1>
+            <p>Has acertado <strong>${aciertos} de 10</strong> preguntas.</p>
+            <p><strong>${resultadoTexto}</strong></p>
+            <img src="${esBueno ? 'assets/regalos.png' : 'assets/carbon.png'}" alt="Resultado" style="max-width: 180px; margin: 10px auto; display: block;">
+            <button type="button" class="btn-descargar-pdf">📄 Descargar PDF con Puntuación y Preguntas</button>
+        `;
         abrirDialogoLimpio();
+    }
+
+    // 3. Generación y descarga del PDF
+    if (e.target.classList.contains("btn-descargar-pdf") && datosUltimoPdf) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(17);
+        doc.setTextColor(217, 78, 52);
+        doc.text("CARTA A PAPÁ NOEL - INFORME OFICIAL", 14, 20);
+
+        doc.setFontSize(11);
+        doc.setTextColor(30, 30, 30);
+        doc.text(`Nombre: ${datosUltimoPdf.nombre} (${datosUltimoPdf.edad} años) - Ciudad: ${datosUltimoPdf.ciudad}`, 14, 30);
+        doc.text(`Declaró haberse portado: ${datosUltimoPdf.comportamiento}`, 14, 37);
+        doc.text(`Puntuación final: ${datosUltimoPdf.aciertos} / 10`, 14, 44);
+
+        doc.setFontSize(13);
+        doc.setTextColor(datosUltimoPdf.esBueno ? 21 : 185, datosUltimoPdf.esBueno ? 128 : 28, datosUltimoPdf.esBueno ? 61 : 28);
+        doc.text(`VEREDICTO: ${datosUltimoPdf.resultadoTexto}`, 14, 53);
+
+        doc.setFontSize(10);
+        doc.setTextColor(60, 60, 60);
+        const deseosLineas = doc.splitTextToSize(`Deseos pedidos: ${datosUltimoPdf.deseos}`, 180);
+        doc.text(deseosLineas, 14, 61);
+
+        let y = 65 + (deseosLineas.length * 5);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.setTextColor(0, 0, 0);
+        doc.text("Desglose de las 10 preguntas navideñas:", 14, y);
+        y += 8;
+
+        doc.setFontSize(9.5);
+        datosUltimoPdf.historial.forEach((item, index) => {
+            if (y > 272) {
+                doc.addPage();
+                y = 20;
+            }
+            doc.setFont("helvetica", "bold");
+            doc.setTextColor(30, 30, 30);
+            const pLineas = doc.splitTextToSize(`${index + 1}. ${item.pregunta}`, 180);
+            doc.text(pLineas, 14, y);
+            y += pLineas.length * 4.5;
+
+            doc.setFont("helvetica", "normal");
+            doc.setTextColor(item.esCorrecta ? 21 : 185, item.esCorrecta ? 128 : 28, item.esCorrecta ? 61 : 28);
+            const lineaResp = item.esCorrecta
+                ? `Tu respuesta: ${item.elegidaTexto} (Correcta)`
+                : `Tu respuesta: ${item.elegidaTexto} (Incorrecta - Correcta: ${item.correctaTexto})`;
+            doc.text(lineaResp, 18, y);
+            y += 6.5;
+        });
+
+        doc.save(`Carta-Papa-Noel-${datosUltimoPdf.nombre}.pdf`);
     }
 });
 

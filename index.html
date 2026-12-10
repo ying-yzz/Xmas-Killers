@@ -89,60 +89,70 @@
             </p>
         </div>
 
-        <div id = "carta" hidden>
-            <h1> ¡Cuestionario de Papa Noel!</h1>
-            <p> Dependiendo de a cuantas preguntas respondas bien y que decidas pedir
-                recibiras un regalo o carbon. Suerte!</p>
-                <p>Pregunta 1: Quien es el autor de Don Quijote de la Mancha?</p>
-                <select class="pregunta">
-                    <option>...</option>
-                    <option value="wrong">Homero</option>
-                    <option value="wrong">William Shakespeare</option>
-                    <option value="correct">Miguel de Cervantes</option>
-                    <option value="wrong">J.K. Rowling</option>
-                </select>
-
-                <p>Pregunta 2: Cual es el nombre del reno de nariz roja de Papa Noel?</p>
-                <select class="pregunta">
-                    <option>...</option>
-                    <option value="correct">Rodolfo</option>
-                    <option value="wrong">Bambi</option>
-                    <option value="wrong">Relampago</option>
-                    <option value="wrong">Centella</option>
-                </select>
-
-                <p>Pregunta 3: Cual es la capital de Estados Unidos?</p>
-                <select class="pregunta">
-                    <option>...</option>
-                    <option value="wrong">Nueva York</option>
-                    <option value="correct">Washington D.C</option>
-                    <option value="wrong">Canada</option>
-                    <option value="wrong">Madrid</option>
-                </select>
-
-                <p>Pregunta 4: Cual de estas peliculas NO sale Papa Noel?</p>
-                <select class="pregunta">
-                    <option>...</option>
-                    <option value="wrong">Cronicas de Navidad</option>
-                    <option value="wrong">Klaus</option>
-                    <option value="wrong">Noche de paz</option>
-                    <option value="correct">Bronca Navidad</option>
-                </select>
-
-                <p>Pregunta 5: Que día se celebra Nochevieja</p>
-                <select class="pregunta">
-                    <option>...</option>
-                    <option value="wrong">25</option>
-                    <option value="wrong">24</option>
-                    <option value="correct">31</option>
-                    <option value="wrong">6</option>
-                </select>
-                <br>
-                    <label> Que quieres para esta Navidad?</label>
-                        <input type="text" class="regalo" required>
-                    <br>
-                        <button class="comprobar" type="button">Comprobar</button>
+        <!-- Sustituye tu antiguo <div id="carta" hidden> por este -->
+<div id="carta" hidden>
+    <div class="postal-papa-noel">
+        <!-- Cabecera con Sello Polar Express y Título -->
+        <div class="postal-header">
+            <div class="sello-box">
+                <span class="sello-icono">🎅</span>
+                <div class="matasellos-circulo">POLAR<br>EXPRESS<br>MAIL</div>
+            </div>
+            <h2>QUERIDO PAPÁ NOEL:</h2>
         </div>
+
+        <!-- Campos de texto sobre líneas doradas -->
+        <div class="postal-linea">
+            <label>MI NOMBRE ES:</label>
+            <input type="text" class="carta-nombre" placeholder="Escribe tu nombre...">
+        </div>
+
+        <div class="postal-linea postal-doble">
+            <label>TENGO</label>
+            <input type="number" class="carta-edad" min="1" max="120">
+            <label>AÑOS. VIVO EN:</label>
+            <input type="text" class="carta-ciudad" placeholder="Tu ciudad...">
+        </div>
+
+        <!-- Casillas de comportamiento (al marcar cualquiera salen las 10 preguntas) -->
+        <div class="postal-comportamiento">
+            <p>ESTE AÑO ME HE PORTADO....</p>
+            <div class="postal-checks">
+                <label class="check-verde">
+                    MUY BIEN
+                    <input type="radio" name="portado-carta" value="Muy bien">
+                </label>
+                <label class="check-amarillo">
+                    UNAS VECES BIEN, OTRAS REGULAR
+                    <input type="radio" name="portado-carta" value="Unas veces bien, otras regular">
+                </label>
+                <label class="check-rojo">
+                    MAL
+                    <input type="radio" name="portado-carta" value="Mal">
+                </label>
+            </div>
+        </div>
+
+        <!-- Aquí se inyectan las 10 preguntas aleatorias al marcar una casilla -->
+        <div class="zona-preguntas-navidad oculto">
+            <h3>🎄 ¡Test de Papá Noel! (10 preguntas aleatorias)</h3>
+            <div class="lista-preguntas-dinamica"></div>
+        </div>
+
+        <!-- Líneas doradas de deseos -->
+        <div class="postal-deseos">
+            <label>ME GUSTARÍA QUE ME TRAJERAS...</label>
+            <textarea class="carta-deseos" rows="3" placeholder="Escribe aquí tus deseos..."></textarea>
+        </div>
+
+        <p class="postal-gracias">¡MUCHAS GRACIAS!</p>
+
+        <button type="button" class="btn-comprobar-carta">Enviar Carta a Papá Noel 🛷</button>
+
+        <!-- Silueta inferior del pueblo -->
+        <div class="postal-pueblo">🏘️🌲🏠🎄🏫🌲🏡</div>
+    </div>
+</div>
     </main>
 
     <div id="modal-sorpresa" class="modal oculto">
