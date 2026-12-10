@@ -60,46 +60,40 @@
         
         <dialog id = "hola"></dialog>
 
-        <div main class="receta" hidden>
-            <div id = "receta1">
-            <h1> Pure de patatas</h1>
-            <p>Ingredientes:</p>
-            <ol>
-                <li> patatas</li>
-                <li> amoniaco</li>
-                <li> el ancla del titanic</li>
-            </ol>
-            <p>Pasos:</p>
-            <ol>
-                <li> aplastar las patatas</li>
-                <li> mezclar con el ancla del titanic (puede que haya que cortarlo primero)</li>
-                <li> añadir amoniaco y remover hasta que quede esponjoso</li>
-                <li> Disfrutar :D</li>
-            </ol>
+        <div main class="chiste" hidden>
+            <div id = "chiste1">
+                <p>Que pasa cuando Papa Noel pierde un reno?</p>
+                <p>Tiene insuficiencia renal</p>
             </div>
-            <div id = "receta2">
+
+            <div id = "chiste2">
+                <p>Que pidio Dora la exploradora para Navidad?</p>
+                <p>Una batiDora</p>
+            </div>
+
+            <div id = "chiste3">
+                <p>Que pasa cuando decoras un arbol para Navidad?</p>
+                <p>Pues que se queda viendo las estrellas</p>
+            </div>
+
+            <div id = "trece">
             <h1> Cuanto más mamas más me la crece :D</h1>
             </div>
-        </div>
-
-        <div id = "c1" hidden>
-            <h1> Sabias que?</h1>
-            <p>Las lechuzas tienen las patas largas, solo que su plumaje las
-                hace parecer más pequeñas
-            </p>
         </div>
 
         <div id = "carta" hidden>
             <h1> ¡Cuestionario de Papa Noel!</h1>
             <p> Dependiendo de a cuantas preguntas respondas bien y que decidas pedir
                 recibiras un regalo o carbon. Suerte!</p>
-                <p>Pregunta 1: Quien es el autor de Don Quijote de la Mancha?</p>
+                <p>Pregunta 1: Como se llama el protagonista de
+                   <strong>Por fin solo en casa </strong> (Solo en casa 6)
+                </p>
                 <select class="pregunta">
                     <option>...</option>
-                    <option value="wrong">Homero</option>
-                    <option value="wrong">William Shakespeare</option>
-                    <option value="correct">Miguel de Cervantes</option>
-                    <option value="wrong">J.K. Rowling</option>
+                    <option value="wrong">Kevin</option>
+                    <option value="wrong">Finn</option>
+                    <option value="correct">Max</option>
+                    <option value="wrong">Alex</option>
                 </select>
 
                 <p>Pregunta 2: Cual es el nombre del reno de nariz roja de Papa Noel?</p>
@@ -120,13 +114,13 @@
                     <option value="wrong">Madrid</option>
                 </select>
 
-                <p>Pregunta 4: Cual de estas peliculas NO sale Papa Noel?</p>
+                <p>Pregunta 4: Cual de estas peliculas <strong>NO</strong> sale Papa Noel?</p>
                 <select class="pregunta">
                     <option>...</option>
                     <option value="wrong">Cronicas de Navidad</option>
                     <option value="wrong">Klaus</option>
                     <option value="wrong">Noche de paz</option>
-                    <option value="correct">Bronca Navidad</option>
+                    <option value="correct">Bronca de Navidad</option>
                 </select>
 
                 <p>Pregunta 5: Que día se celebra Nochevieja</p>
@@ -137,11 +131,37 @@
                     <option value="correct">31</option>
                     <option value="wrong">6</option>
                 </select>
-                <br>
+                <br><br>
                     <label> Que quieres para esta Navidad?</label>
                         <input type="text" class="regalo" required>
                     <br>
                         <button class="comprobar" type="button">Comprobar</button>
+        </div>
+    </main>
+
+    <main class="curiosidades" hidden>
+        <div id = "c1" >
+            <h1>¿Sabias que?</h1>
+            <p>Las lechuzas tienen las patas largas, solo que su plumaje las
+                hace parecer más pequeñas
+            </p>
+        </div>
+        <div id = "c2">
+            <h1>¿Sabias que?</h1>
+            <p>
+                En Cataluña existe una tradición Navideña en el que a un pequeño tronco
+                llamado Caga Tió (con una cara sonriente, una manta y una barretina) se le
+                da de 'comer' frutas durante Diciembre. En Navidad los niños lo golpean con palos
+                para que cague los regalos
+            </p>
+        </div>
+        <div id = "c3">
+            <h1>¿Sabias que?</h1>
+            <p>
+                La Estatua de la Libertad se considera el mayor regalo navideño entregado.
+                Siendo enviada por Francia a Estados Unidos en 1883 cajas, llegando el día
+                de Navidad
+            </p>
         </div>
     </main>
 

@@ -227,7 +227,7 @@ p {
 
 .modal-contenido,
 #hola {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('/assets/fondo-regalo.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("/assets/fondo-regalo.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -246,7 +246,7 @@ p {
     user-select: none;
     cursor: grab;
     transition: transform 0.25s ease, opacity 0.25s ease;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('../assets/fondo-regalo.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("/assets/fondo-regalo.jpg");
 }
 
 #hola:active {
@@ -295,7 +295,7 @@ p {
     max-height: 85vh;
     padding: 42px 32px 28px 32px;
     border-radius: 14px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('/assets/fondo-regalo.jpg');
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("/assets/fondo-regalo.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -335,4 +335,9 @@ body.bloqueo-seleccion,
 body.bloqueo-seleccion * {
     user-select: none;
     -webkit-user-select: none;
+}
+
+select {
+    left: 45%;
+    position: relative;
 }

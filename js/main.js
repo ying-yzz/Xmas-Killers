@@ -36,13 +36,16 @@ function dibujarCopos(){
     requestAnimationFrame(dibujarCopos);
 }
 
-dibujarCopos();
+dibujarCopos(); 
 
 var algo = document.getElementsByClassName("dia");
 var dialogo = document.getElementById("hola");
 var cuestionario = document.getElementById("carta");
 var burbuja = document.getElementById("burbuja-deslizar");
-var recetas;
+var chistes;
+var patata = document.createElement("img");
+var c;
+
 
 var carbon = document.createElement("img");
 carbon.src = "assets/carbon.png";
@@ -188,25 +191,49 @@ for (var i = 0; i < algo.length; i++) {
                 dialogo.innerHTML = cuestionario.innerHTML;
                 abrirDialogoLimpio();
                 break;
+            case "4":
+                chistes = document.getElementById("chiste1");
+                dialogo.innerHTML = chistes.innerHTML;
+                abrirDialogoLimpio();
+                break;
             case "9":
-                var c = document.getElementById("c1");
+                c = document.getElementById("c1");
                 dialogo.innerHTML = c.innerHTML;
                 abrirDialogoLimpio();
                 break;
-            case "14":
-                var patata = document.createElement("img");
-                patata.src = "assets/Meme1.jpeg";
+            case "10":
+                c = document.getElementById("c2");
+                dialogo.innerHTML = c.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "11":
+                patata.src = "https://media.tenor.com/vXPK8YT9PLQAAAAM/jiggy-jolly.gif"
                 dialogo.innerHTML = patata.outerHTML;
                 abrirDialogoLimpio();
                 break;
             case "12":
-                recetas = document.getElementById("receta1");
-                dialogo.innerHTML = recetas.innerHTML;
+                chistes = document.getElementById("chiste2");
+                dialogo.innerHTML = chistes.innerHTML;
                 abrirDialogoLimpio();
                 break;
             case "13":
-                recetas = document.getElementById("receta2");
-                dialogo.innerHTML = recetas.innerHTML;
+                chistes = document.getElementById("trece");
+                dialogo.innerHTML = chistes.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "14":
+                patata.src = "assets/Meme1.jpeg";
+                dialogo.innerHTML = patata.outerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "18":
+                var c = document.getElementById("c3");
+                dialogo.innerHTML = c.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "22":
+                chistes = document.getElementById("chiste3");
+                dialogo.innerHTML = chistes.innerHTML;
                 abrirDialogoLimpio();
                 break;
         }
