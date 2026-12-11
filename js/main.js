@@ -166,7 +166,7 @@ window.addEventListener("touchend", terminarDeslizamiento);
 // --- BANCO DE PREGUNTAS NAVIDEÑAS ---
 const preguntasNavidad = [
     { q: "¿Cómo se llama el reno de nariz roja de Papá Noel?", opciones: ["Rodolfo", "Cometa", "Trueno", "Bambi"], correcta: 0 },
-    { q: "Como se llama el protagonista de <Por fin solo en casa>?", opciones: ["Kevin", "Finn", "Max", "Alex" ], correcta: 2 },
+    { q: "Como se llama el protagonista de 'Por fin solo en casa'?", opciones: ["Kevin", "Finn", "Max", "Alex" ], correcta: 2 },
     { q: "¿En qué país nació la tradición del árbol de Navidad?", opciones: ["Alemania", "Estados Unidos", "Finlandia"], correcta: 0 },
     { q: "Cual de estas peliculas NO sale Papá Noel?", opciones: ["Cronicas de Navidad", "Klaus", "Noche de paz", "Bronca de Navidad"], correcta: 3 },
     { q: "¿Cuántos renos tiran del trineo de Papá Noel?", opciones: ["7", "9", "12"], correcta: 1 },
@@ -277,7 +277,7 @@ document.addEventListener("click", function(e) {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
 
-        doc.setFont("helvetica", "bold");
+        doc.setFont("Times New Roman", "bold");
         doc.setFontSize(17);
         doc.setTextColor(217, 78, 52);
         doc.text("CARTA A PAPÁ NOEL - INFORME OFICIAL", 14, 20);
@@ -298,7 +298,7 @@ document.addEventListener("click", function(e) {
         doc.text(deseosLineas, 14, 61);
 
         let y = 65 + (deseosLineas.length * 5);
-        doc.setFont("helvetica", "bold");
+        doc.setFont("Times New Roman", "bold");
         doc.setFontSize(12);
         doc.setTextColor(0, 0, 0);
         doc.text("Desglose de las 10 preguntas navideñas:", 14, y);
@@ -310,13 +310,13 @@ document.addEventListener("click", function(e) {
                 doc.addPage();
                 y = 20;
             }
-            doc.setFont("helvetica", "bold");
+            doc.setFont("Times New Roman", "bold");
             doc.setTextColor(30, 30, 30);
             const pLineas = doc.splitTextToSize(`${index + 1}. ${item.pregunta}`, 180);
             doc.text(pLineas, 14, y);
             y += pLineas.length * 4.5;
 
-            doc.setFont("helvetica", "normal");
+            doc.setFont("Times New Roman", "normal");
             doc.setTextColor(item.esCorrecta ? 21 : 185, item.esCorrecta ? 128 : 28, item.esCorrecta ? 61 : 28);
             const lineaResp = item.esCorrecta
                 ? `Tu respuesta: ${item.elegidaTexto} (Correcta)`
