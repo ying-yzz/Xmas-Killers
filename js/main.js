@@ -162,11 +162,11 @@ window.addEventListener("touchend", terminarDeslizamiento);
 
 // --- BANCO DE PREGUNTAS NAVIDEÑAS ---
 const preguntasNavidad = [
-    { q: "¿Cómo se llama el reno de nariz roja de Papá Noel?", opciones: ["Rodolfo", "Cometa", "Trueno"], correcta: 0 },
-    { q: "¿De qué color era originalmente el traje de San Nicolás?", opciones: ["Azul", "Verde", "Morado"], correcta: 1 },
+    { q: "¿Cómo se llama el reno de nariz roja de Papá Noel?", opciones: ["Rodolfo", "Cometa", "Trueno", "Bambi"], correcta: 0 },
+    { q: "Como se llama el protagonista de <Por fin solo en casa>?", opciones: ["Kevin", "Finn", "Max", "Alex" ], correcta: 2 },
     { q: "¿En qué país nació la tradición del árbol de Navidad?", opciones: ["Alemania", "Estados Unidos", "Finlandia"], correcta: 0 },
-    { q: "¿Bajo qué planta dice la tradición que hay que besarse?", opciones: ["Acebo", "Muérdago", "Flor de Pascua"], correcta: 1 },
-    { q: "¿Cuántos renos tiran del trineo de Papá Noel (con Rodolfo)?", opciones: ["7", "9", "12"], correcta: 1 },
+    { q: "Cual de estas peliculas NO sale Papá Noel?", opciones: ["Cronicas de Navidad", "Klaus", "Noche de paz", "Bronca de Navidad"], correcta: 3 },
+    { q: "¿Cuántos renos tiran del trineo de Papá Noel?", opciones: ["7", "9", "12"], correcta: 1 },
     { q: "¿Qué dulce español se elabora con almendra y miel en Navidad?", opciones: ["Turrón", "Roscón", "Polvorón"], correcta: 0 },
     { q: "¿Qué regalo llevaron los Reyes Magos junto al oro e incienso?", opciones: ["Mirra", "Plata", "Seda"], correcta: 0 },
     { q: "¿En qué ciudad de Laponia vive oficialmente Papá Noel?", opciones: ["Helsinki", "Rovaniemi", "Oslo"], correcta: 1 },
@@ -182,14 +182,12 @@ const preguntasNavidad = [
 let preguntasActivasCarta = [];
 let datosUltimoPdf = null;
 
-// 1. Al marcar si ha sido bueno, regular o malo, genera 10 preguntas aleatorias
 dialogo.addEventListener("change", function(e) {
     if (e.target.name === "portado-carta") {
         const zona = dialogo.querySelector(".zona-preguntas-navidad");
         const lista = dialogo.querySelector(".lista-preguntas-dinamica");
         if (!zona || !lista) return;
 
-        // Mezcla y elige 10 al azar
         preguntasActivasCarta = [...preguntasNavidad]
             .sort(() => Math.random() - 0.5)
             .slice(0, 10);
@@ -210,7 +208,6 @@ dialogo.addEventListener("change", function(e) {
     }
 });
 
-// 2. Al pulsar "Enviar Carta a Papá Noel", calcula puntuación y muestra Regalo/Carbón + Botón PDF
 document.addEventListener("click", function(e) {
     if (e.target.classList.contains("btn-comprobar-carta")) {
         const nombre = dialogo.querySelector(".carta-nombre")?.value.trim() || "Anónimo";
@@ -224,7 +221,6 @@ document.addEventListener("click", function(e) {
             return;
         }
 
-        // Comprueba que las 10 preguntas estén respondidas
         let aciertos = 0;
         const historial = [];
 
@@ -246,7 +242,6 @@ document.addEventListener("click", function(e) {
             });
         }
 
-        // Decisión: 6 o más aciertos = Bueno (Regalo) | Menos de 6 = Malo (Carbón)
         const esBueno = aciertos >= 6;
         const resultadoTexto = esBueno
             ? "¡Has sido BUENO! Te ha tocado un REGALO"
@@ -264,18 +259,17 @@ document.addEventListener("click", function(e) {
             historial
         };
 
-        // Muestra resultado dentro del diálogo manteniendo la mecánica de deslizar para romper
         dialogo.innerHTML = `
-            <h1>${esBueno ? "🎁 ¡Felicidades, " + nombre + "!" : "🪨 ¡Vaya, " + nombre + "!"}</h1>
+            <h1>${esBueno ? "¡Felicidades, " + nombre + "!" : "¡Vaya, " + nombre + "!"}</h1>
             <p>Has acertado <strong>${aciertos} de 10</strong> preguntas.</p>
             <p><strong>${resultadoTexto}</strong></p>
             <img src="${esBueno ? 'assets/regalos.png' : 'assets/carbon.png'}" alt="Resultado" style="max-width: 180px; margin: 10px auto; display: block;">
-            <button type="button" class="btn-descargar-pdf">📄 Descargar PDF con Puntuación y Preguntas</button>
+            <button type="button" class="btn-descargar-pdf"> Descargar PDF con Puntuación y Preguntas</button>
         `;
+        dialogo.classList.remove("modo-carta");
         abrirDialogoLimpio();
     }
 
-    // 3. Generación y descarga del PDF
     if (e.target.classList.contains("btn-descargar-pdf") && datosUltimoPdf) {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
