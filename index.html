@@ -144,6 +144,66 @@
 
             </div>
         </div>
+
+        <!-- Taller de Tarjetas Navideñas (Día 24) -->
+        <div id="creador-tarjeta" hidden>
+            <div class="taller-tarjeta-contenedor">
+                <h2>🎄 Crea tu Postal de Navidad</h2>
+
+                <!-- Selector de color de fondo y texto de la tarjeta -->
+                <div class="controles-tarjeta">
+                    <label>Fondo:
+                        <select class="select-fondo-tarjeta">
+                            <option value="fondo-rojo">Rojo Navideño</option>
+                            <option value="fondo-crema">Postal Clásica</option>
+                            <option value="fondo-noche">Noche Estrellada</option>
+                            <option value="fondo-verde">Bosque Invernal</option>
+                        </select>
+                    </label>
+                    <input type="text" class="input-titulo-tarjeta" maxlength="32" value="¡Feliz Navidad!">
+                </div>
+
+                <!-- Galería de Stickers (puedes añadir tus propias imágenes <img> aquí) -->
+                <p class="subtitulo-stickers">Pulsa un sticker para añadirlo y arrástralo sobre la tarjeta:</p>
+                <div class="galeria-stickers">
+                    <!-- Stickers con tus imágenes de assets -->
+                    <button type="button" class="btn-sticker" data-tipo="img" data-src="assets/sello-santa.png" title="Sello">
+                        <img src="assets/sello-santa.png" alt="Sello">
+                    </button>
+                    <button type="button" class="btn-sticker" data-tipo="img" data-src="assets/regalos.png" title="Regalos">
+                        <img src="assets/regalos.png" alt="Regalos">
+                    </button>
+                    <button type="button" class="btn-sticker" data-tipo="img" data-src="assets/carbon.png" title="Carbón">
+                        <img src="assets/carbon.png" alt="Carbón">
+                    </button>
+
+                    <!-- Stickers navideños listos para usar -->
+                    <button type="button" class="btn-sticker" data-tipo="emoji">🎅</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">🎄</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">⛄</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">🦌</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">🎁</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">🔔</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">⭐</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">❄️</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">🧦</button>
+                    <button type="button" class="btn-sticker" data-tipo="emoji">🍪</button>
+                </div>
+
+                <!-- Lienzo donde se decora la tarjeta -->
+                <div class="lienzo-tarjeta fondo-rojo">
+                    <h3 class="texto-superior-tarjeta">¡Feliz Navidad!</h3>
+                    <textarea class="dedicatoria-tarjeta" rows="2" maxlength="90" placeholder="Escribe aquí tu mensaje navideño..."></textarea>
+                </div>
+
+                <p class="ayuda-stickers">💡 Arrastra para mover · Doble clic en un sticker para borrarlo</p>
+
+                <div class="acciones-tarjeta">
+                    <button type="button" class="btn-limpiar-stickers">🗑️ Limpiar stickers</button>
+                    <button type="button" class="btn-descargar-tarjeta">📸 Descargar Tarjeta PNG</button>
+                </div>
+            </div>
+        </div>
     </main>
 
     <div id="modal-sorpresa" class="modal oculto">
@@ -176,6 +236,7 @@
 
     <div id="suelo-nieve"></div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="js/main.js"></script>
 </body>

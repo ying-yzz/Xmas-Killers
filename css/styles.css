@@ -614,3 +614,201 @@ body.bloqueo-seleccion * {
 #hola .btn-descargar-pdf:hover {
     background-color: #166534;
 }
+
+/* === TALLER DE TARJETAS NAVIDEÑAS (DÍA 24) === */
+.taller-tarjeta-contenedor {
+    background-color: #1e293b;
+    color: white;
+    padding: 18px;
+    border-radius: 14px;
+    border: 3px solid #facc15;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+}
+
+.taller-tarjeta-contenedor h2 {
+    color: #facc15;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.controles-tarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+}
+
+.controles-tarjeta select,
+.controles-tarjeta input {
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid #facc15;
+    font-family: inherit;
+    font-size: 0.85rem;
+}
+
+.subtitulo-stickers,
+.ayuda-stickers {
+    font-size: 0.78rem !important;
+    color: #cbd5e1 !important;
+    margin-bottom: 6px !important;
+}
+
+/* Galería de botones de stickers */
+.galeria-stickers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 8px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+/* Anulamos el tamaño fijo de .calendario button */
+.calendario #hola .btn-sticker {
+    width: 40px;
+    height: 40px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+.calendario #hola .btn-sticker:hover {
+    transform: scale(1.15);
+    border-color: #facc15;
+}
+
+.calendario #hola .btn-sticker img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* Lienzo interactivo de la postal */
+.lienzo-tarjeta {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    border-radius: 12px;
+    padding: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    margin-bottom: 8px;
+}
+
+/* 4 temas de fondo seleccionables */
+.lienzo-tarjeta.fondo-rojo {
+    background: radial-gradient(circle, #b91c1c, #7f1d1d);
+    border: 6px double #facc15;
+    color: #fef08a;
+}
+
+.lienzo-tarjeta.fondo-crema {
+    background-color: #fcfaf2;
+    border: 8px dashed #d94e34;
+    color: #d94e34;
+}
+
+.lienzo-tarjeta.fondo-noche {
+    background: linear-gradient(to bottom, #0f172a, #1e3a8a);
+    border: 6px solid #93c5fd;
+    color: #ffffff;
+}
+
+.lienzo-tarjeta.fondo-verde {
+    background: linear-gradient(135deg, #14532d, #166534);
+    border: 6px double #fde047;
+    color: #fef9c3;
+}
+
+.texto-superior-tarjeta {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.dedicatoria-tarjeta {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px dashed currentColor;
+    border-radius: 8px;
+    padding: 6px;
+    color: inherit;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-align: center;
+    resize: none;
+    outline: none;
+    z-index: 2;
+}
+
+/* Cada sticker colocado dentro del lienzo */
+.sticker-colocado {
+    position: absolute;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    z-index: 10;
+    font-size: 2.6rem;
+    line-height: 1;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+.sticker-colocado:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.sticker-colocado img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* Botones inferiores de acción */
+.acciones-tarjeta {
+    display: flex;
+    gap: 8px;
+}
+
+.calendario #hola .btn-limpiar-stickers,
+.calendario #hola .btn-descargar-tarjeta {
+    flex: 1;
+    width: auto;
+    height: auto;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.calendario #hola .btn-limpiar-stickers {
+    background-color: #475569;
+    color: white;
+}
+
+.calendario #hola .btn-descargar-tarjeta {
+    background-color: #15803d;
+    color: white;
+    border: 2px solid #facc15;
+}
