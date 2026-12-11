@@ -227,11 +227,12 @@ p {
 
 .modal-contenido,
 #hola {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("/assets/fondo-regalo.jpg");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('../assets/fondo-regalo.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     color: white;
+    padding: 42px 32px 28px 32px;
 }
 
 .receta,
@@ -241,7 +242,7 @@ p {
     color: black;
 }
 
-*/Arrastrar y destruir el regalo con el ratón*/
+/* Arrastrar y destruir el regalo con el ratón */
 #hola {
     user-select: none;
     cursor: grab;
@@ -295,7 +296,7 @@ p {
     max-height: 85vh;
     padding: 42px 32px 28px 32px;
     border-radius: 14px;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("/assets/fondo-regalo.jpg");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('../assets/fondo-regalo.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -337,7 +338,279 @@ body.bloqueo-seleccion * {
     -webkit-user-select: none;
 }
 
-select {
-    left: 45%;
-    position: relative;
+/* Diseño de la Postal dentro del diálogo */
+.postal-papa-noel {
+    background-color: #fcfaf2;
+    color: #333333;
+    padding: 22px 24px 12px 24px;
+    font-family: 'Courier New', monospace;
+    border: 12px solid transparent;
+    border-image: repeating-linear-gradient(
+        -45deg,
+        #d94e34 0px,
+        #d94e34 10px,
+        #fcfaf2 10px,
+        #fcfaf2 18px,
+        #7fb3b5 18px,
+        #7fb3b5 28px,
+        #fcfaf2 28px,
+        #fcfaf2 36px
+    ) 12;
+    text-align: left;
+}
+
+.postal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.cabeza-postal,
+.postal-header {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sello-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    padding: 0px;
+    border: none;
+    flex-shrink: 0;
+}
+
+.sello-icono {
+    width: 120px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.sello-icono img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+
+.cabeza-postal h2,
+.postal-header h2 {
+    color: #d94e34;
+    font-size: clamp(1.2rem, 3vw, 1.75rem);
+    text-align: left;
+}
+
+.postal-linea {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.postal-linea input {
+    flex: 1;
+    border: none;
+    border-bottom: 2px solid #d4af37;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #1e293b;
+    padding: 2px 4px;
+    outline: none;
+}
+
+.postal-doble input[type="number"] {
+    max-width: 55px;
+    text-align: center;
+}
+
+.postal-comportamiento {
+    margin: 16px 0;
+}
+
+.postal-comportamiento p {
+    color: #333333 !important;
+    text-align: left !important;
+    font-size: 0.9rem !important;
+    font-weight: bold;
+    margin-bottom: 8px !important;
+}
+
+.postal-checks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.postal-checks label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.check-verde { color: #5b9aa0; }
+.check-amarillo { color: #d4a017; }
+.check-rojo { color: #d94e34; }
+
+.postal-checks input[type="radio"] {
+    accent-color: #d94e34;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* Bloque dinámico de las 10 preguntas */
+.zona-preguntas-navidad {
+    background: #f3efe0;
+    border: 2px dashed #d4af37;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 14px 0;
+}
+
+.zona-preguntas-navidad h3 {
+    color: #d94e34;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.bloque-pregunta-item {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2d9b8;
+    font-size: 0.85rem;
+}
+
+.bloque-pregunta-item p {
+    color: #222222 !important;
+    text-align: left !important;
+    font-size: 0.88rem !important;
+    font-weight: bold;
+    margin-bottom: 5px !important;
+}
+
+.bloque-pregunta-item label {
+    display: block;
+    margin: 3px 0 3px 10px;
+    cursor: pointer;
+    color: #333333;
+}
+
+.postal-deseos label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.postal-deseos textarea {
+    width: 100%;
+    border: none;
+    background-image: repeating-linear-gradient(
+        transparent,
+        transparent 25px,
+        #d4af37 25px,
+        #d4af37 27px
+    );
+    background-color: transparent;
+    line-height: 27px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #1e293b;
+    resize: none;
+    outline: none;
+}
+
+.postal-gracias {
+    color: #d94e34;
+    text-align: left;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin: 10px 0;
+}
+
+.btn-comprobar-carta,
+.btn-descargar-pdf {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.btn-comprobar-carta {
+    background-color: #d94e34;
+    color: white;
+}
+
+.btn-descargar-pdf {
+    background-color: #15803d;
+    color: white;
+    border: 2px solid #facc15;
+    margin-top: 14px;
+}
+
+.postal-pueblo {
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 5px;
+    margin-top: 12px;
+    border-top: 2px solid #e2e8f0;
+    padding-top: 6px;
+}
+
+.postal-papa-noel .btn-comprobar-carta,
+.postal-papa-noel .btn-descargar-pdf {
+    width: 35%;          
+    height: auto;     
+    padding: 12px 20px;
+    margin: 12px auto;
+    display: block;
+}
+
+#hola.modo-carta {
+    background-image: none;
+    background-color: transparent;
+    padding: 0;
+}
+
+.calendario #hola .btn-descargar-pdf,
+#hola .btn-descargar-pdf {
+    width: 100%;
+    height: auto;
+    padding: 12px 18px;
+    background-color: #15803d;
+    color: white;
+    border: 2px solid #facc15;
+    border-radius: 8px;
+    font-family: 'Times New Roman', Arial;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 14px;
+    display: block;
+}
+
+.calendario #hola .btn-descargar-pdf:hover,
+#hola .btn-descargar-pdf:hover {
+    background-color: #166534;
 }
