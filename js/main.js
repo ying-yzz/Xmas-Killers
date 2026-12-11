@@ -58,7 +58,7 @@ function mostrarBurbujaUnaVez() {
 
     setTimeout(() => {
         burbuja.classList.add("oculto");
-    }, 4500);
+    }, 8000);
 }
 
 function abrirDialogoLimpio() {
@@ -144,6 +144,7 @@ function terminarDeslizamiento() {
 
 dialogo.addEventListener("mousedown", (e) => {
     if (["INPUT", "SELECT", "TEXTAREA", "BUTTON", "OPTION"].includes(e.target.tagName)) return;
+    if (e.target.closest(".lienzo-tarjeta") || e.target.closest(".sticker-colocado")) return;
     e.preventDefault();
     iniciarDeslizamiento(e.clientX);
 });
@@ -153,6 +154,7 @@ window.addEventListener("mouseup", terminarDeslizamiento);
 
 dialogo.addEventListener("touchstart", (e) => {
     if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(e.target.tagName)) return;
+    if (e.target.closest(".lienzo-tarjeta") || e.target.closest(".sticker-colocado")) return;
     iniciarDeslizamiento(e.touches[0].clientX);
 }, { passive: true });
 window.addEventListener("touchmove", (e) => {
@@ -326,59 +328,13 @@ document.addEventListener("click", function(e) {
     }
 });
 
-dialogo.addEventListener("mousedown", (e) => {
-    if (["INPUT", "SELECT", "TEXTAREA", "BUTTON", "OPTION"].includes(e.target.tagName)) return;
-    if (e.target.closest(".lienzo-tarjeta")) return; // Permite mover stickers sin deslizar el diálogo
-    e.preventDefault();
-    iniciarDeslizamiento(e.clientX);
-});
-
 dialogo.addEventListener("touchstart", (e) => {
     if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(e.target.tagName)) return;
     if (e.target.closest(".lienzo-tarjeta")) return;
     iniciarDeslizamiento(e.touches[0].clientX);
 }, { passive: true });
 
-for (var i = 0; i < algo.length; i++) {
-    algo[i].addEventListener("click", function() {
-        dialogo.classList.remove("modo-carta");
-        switch (this.getAttribute("data-dia")) {
-            case "1":
-                dialogo.classList.add("modo-carta");
-                dialogo.innerHTML = cuestionario.innerHTML;
-                abrirDialogoLimpio();
-                break;
-            case "9":
-                var c = document.getElementById("c1");
-                dialogo.innerHTML = c.innerHTML;
-                abrirDialogoLimpio();
-                break;
-            case "14":
-                var patata = document.createElement("img");
-                patata.src = "assets/Meme1.jpeg";
-                dialogo.innerHTML = patata.outerHTML;
-                abrirDialogoLimpio();
-                break;
-            case "12":
-                recetas = document.getElementById("receta1");
-                dialogo.innerHTML = recetas.innerHTML;
-                abrirDialogoLimpio();
-                break;
-            case "13":
-                recetas = document.getElementById("receta2");
-                dialogo.innerHTML = recetas.innerHTML;
-                abrirDialogoLimpio();
-                break;
-            case "24":
-                dialogo.classList.add("modo-carta"); // Usa todo el ancho limpio sin fondo de regalo detrás
-                var taller = document.getElementById("creador-tarjeta");
-                dialogo.innerHTML = taller.innerHTML;
-                abrirDialogoLimpio();
-                break;
-        }
-    });
-
-        // === LÓGICA DEL CREADOR DE TARJETAS (DÍA 24) ===
+// === LÓGICA DEL CREADOR DE TARJETAS (DÍA 24) ===
     let stickerArrastrado = null;
     let offsetStickerX = 0;
     let offsetStickerY = 0;
@@ -489,4 +445,51 @@ for (var i = 0; i < algo.length; i++) {
         if (stickerArrastrado) moverSticker(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
     window.addEventListener("touchend", () => { stickerArrastrado = null; });
+
+for (var i = 0; i < algo.length; i++) {
+    algo[i].addEventListener("click", function() {
+       
+        if (!this.dataset.abierta) {
+            this.dataset.abierta = "true";
+            this.classList.add("abierta");
+            this.textContent = "⭐ " + this.textContent.trim();
+        }
+       
+        dialogo.classList.remove("modo-carta");
+        
+        switch (this.getAttribute("data-dia")) {
+            case "1":
+                dialogo.classList.add("modo-carta");
+                dialogo.innerHTML = cuestionario.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "9":
+                var c = document.getElementById("c1");
+                dialogo.innerHTML = c.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "14":
+                var patata = document.createElement("img");
+                patata.src = "assets/Meme1.jpeg";
+                dialogo.innerHTML = patata.outerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "12":
+                recetas = document.getElementById("receta1");
+                dialogo.innerHTML = recetas.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "13":
+                recetas = document.getElementById("receta2");
+                dialogo.innerHTML = recetas.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "24":
+                dialogo.classList.add("modo-carta"); // Usa todo el ancho limpio sin fondo de regalo detrás
+                var taller = document.getElementById("creador-tarjeta");
+                dialogo.innerHTML = taller.innerHTML;
+                abrirDialogoLimpio();
+                break;
+        }
+    });
 }

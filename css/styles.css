@@ -812,3 +812,18 @@ body.bloqueo-seleccion * {
     color: white;
     border: 2px solid #facc15;
 }
+
+/* Posición relativa en los botones para poder colocar la estrella en una esquina */
+.calendario button {
+    position: relative;
+}
+
+/* Estrella indicadora cuando la casilla ya ha sido pulsada */
+.calendario button.abierta {
+    font-size: 0; /* Oculta el número original */
+}
+/* Estilo opcional para resaltar ligeramente la casilla ya visitada */
+.calendario button.abierta {
+    border: 2px solid #facc15;
+    font-size: clamp(0.75rem, 2vw, 0.9rem); /* Ajuste para que quepan bien la estrella y el número */
+}
