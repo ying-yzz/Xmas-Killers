@@ -165,7 +165,6 @@ window.addEventListener("touchmove", (e) => {
 }, { passive: true });
 window.addEventListener("touchend", terminarDeslizamiento);
 
-// --- BANCO DE PREGUNTAS NAVIDEÑAS ---
 const preguntasNavidad = [
     { q: "¿Cómo se llama el reno de nariz roja de Papá Noel?", opciones: ["Rodolfo", "Cometa", "Trueno", "Bambi"], correcta: 0 },
     { q: "Como se llama el protagonista de 'Por fin solo en casa'?", opciones: ["Kevin", "Finn", "Max", "Alex" ], correcta: 2 },
@@ -337,12 +336,10 @@ dialogo.addEventListener("touchstart", (e) => {
     iniciarDeslizamiento(e.touches[0].clientX);
 }, { passive: true });
 
-// === LÓGICA DEL CREADOR DE TARJETAS (DÍA 24) ===
     let stickerArrastrado = null;
     let offsetStickerX = 0;
     let offsetStickerY = 0;
 
-    // Cambiar título y fondo en tiempo real
     dialogo.addEventListener("input", function(e) {
         if (e.target.classList.contains("input-titulo-tarjeta")) {
             const titulo = dialogo.querySelector(".texto-superior-tarjeta");
@@ -359,7 +356,6 @@ dialogo.addEventListener("touchstart", (e) => {
         }
     });
 
-    // Añadir sticker al hacer clic en su botón, limpiar o descargar PNG
     dialogo.addEventListener("click", function(e) {
         const btnSticker = e.target.closest(".btn-sticker");
         if (btnSticker) {
@@ -369,7 +365,6 @@ dialogo.addEventListener("touchstart", (e) => {
             const sticker = document.createElement("div");
             sticker.className = "sticker-colocado";
 
-            // Posición inicial ligeramente aleatoria en el centro de la tarjeta
             const posX = 70 + Math.floor(Math.random() * 140);
             const posY = 65 + Math.floor(Math.random() * 90);
             sticker.style.left = posX + "px";
@@ -386,12 +381,10 @@ dialogo.addEventListener("touchstart", (e) => {
             lienzo.appendChild(sticker);
         }
 
-        // Limpiar todos los stickers
         if (e.target.classList.contains("btn-limpiar-stickers")) {
             dialogo.querySelectorAll(".sticker-colocado").forEach(el => el.remove());
         }
 
-        // Descargar la tarjeta terminada como imagen PNG
         if (e.target.classList.contains("btn-descargar-tarjeta")) {
             const lienzo = dialogo.querySelector(".lienzo-tarjeta");
             if (!lienzo || typeof html2canvas === "undefined") return;
@@ -405,13 +398,11 @@ dialogo.addEventListener("touchstart", (e) => {
         }
     });
 
-    // Doble clic en un sticker para eliminarlo
     dialogo.addEventListener("dblclick", function(e) {
         const sticker = e.target.closest(".sticker-colocado");
         if (sticker) sticker.remove();
     });
 
-    // Arrastrar stickers con ratón o dedo dentro del lienzo
     function iniciarMoverSticker(clientX, clientY, target) {
         const sticker = target.closest(".sticker-colocado");
         if (!sticker) return;
@@ -429,7 +420,6 @@ dialogo.addEventListener("touchstart", (e) => {
         let nuevaX = clientX - rectLienzo.left - offsetStickerX;
         let nuevaY = clientY - rectLienzo.top - offsetStickerY;
 
-        // Limita el movimiento para que no se salga de los bordes de la tarjeta
         nuevaX = Math.max(-10, Math.min(nuevaX, rectLienzo.width - 40));
         nuevaY = Math.max(-10, Math.min(nuevaY, rectLienzo.height - 40));
 
@@ -577,7 +567,7 @@ for (var i = 0; i < algo.length; i++) {
                 abrirDialogoLimpio();
                 break;
             case "24":
-                dialogo.classList.add("modo-carta"); // Usa todo el ancho limpio sin fondo de regalo detrás
+                dialogo.classList.add("modo-carta");
                 var taller = document.getElementById("creador-tarjeta");
                 dialogo.innerHTML = taller.innerHTML;
                 abrirDialogoLimpio();
