@@ -338,9 +338,39 @@ for (var i = 0; i < algo.length; i++) {
                 dialogo.innerHTML = cuestionario.innerHTML;
                 abrirDialogoLimpio();
                 break;
+            case "2":
+                dialogo.innerHTML = 
+                '<video src = "assets/FurinaMeryChristmas.mp4" autoplay loop controls></video>';
+                abrirDialogoLimpio();
+                break;
+            case "3":
+                patata.src = "assets/GatoNoTarea.jpg"
+                dialogo.innerHTML = patata.outerHTML;
+                abrirDialogoLimpio();
+                break;
             case "4":
                 chistes = document.getElementById("chiste1");
                 dialogo.innerHTML = chistes.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "5":
+                patata.src = "assets/NoHoHoDan.png"
+                dialogo.innerHTML = patata.outerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "6":
+                dialogo.innerHTML = 
+                '<video src = "assets/MiniYodaLuces.mp4" autoplay loop controls></video>';
+                abrirDialogoLimpio();
+                break;
+            case "7":
+                c = document.getElementById("c6");
+                dialogo.innerHTML = c.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "8":
+                patata.src = "assets/EmpleadosEnTiendas.jpg";
+                dialogo.innerHTML = patata.outerHTML;
                 abrirDialogoLimpio();
                 break;
             case "9":
@@ -373,14 +403,49 @@ for (var i = 0; i < algo.length; i++) {
                 dialogo.innerHTML = patata.outerHTML;
                 abrirDialogoLimpio();
                 break;
+            case "15":
+                chistes = document.getElementById("chiste4");
+                dialogo.innerHTML = chistes.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "16":
+                dialogo.innerHTML = 
+                '<video src = "assets/NoLavamos.mp4" autoplay loop controls></video>';
+                abrirDialogoLimpio();
+                break;
+            case "17":
+                patata.src = "assets/Luz.png"
+                dialogo.innerHTML = patata.outerHTML;
+                abrirDialogoLimpio();
+                break;
             case "18":
-                var c = document.getElementById("c3");
+                c = document.getElementById("c3");
                 dialogo.innerHTML = c.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "19":
+                dialogo.innerHTML = 
+                '<video src = "assets/JesusProtegido.mp4" autoplay loop controls></video>';
+                abrirDialogoLimpio();
+                break;
+            case "20":
+                c = document.getElementById("c5");
+                dialogo.innerHTML = c.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "21":
+                patata.src = "assets/SiempreNavidad.jpg";
+                dialogo.innerHTML = patata.outerHTML;
                 abrirDialogoLimpio();
                 break;
             case "22":
                 chistes = document.getElementById("chiste3");
                 dialogo.innerHTML = chistes.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "23":
+                c = document.getElementById("c4");
+                dialogo.innerHTML = c.innerHTML;
                 abrirDialogoLimpio();
                 break;
         }

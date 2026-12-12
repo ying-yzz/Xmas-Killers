@@ -614,3 +614,19 @@ body.bloqueo-seleccion * {
 #hola .btn-descargar-pdf:hover {
     background-color: #166534;
 }
+
+img {
+max-width: 100%;
+max-height: 80vh;
+width: auto;
+height: auto;
+margin: 0 auto;
+}
+
+video {
+max-width: 100%;
+max-height: 80vh;
+width: auto;
+height: auto;
+margin: 0 auto; 
+}
