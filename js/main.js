@@ -61,7 +61,7 @@ function mostrarBurbujaUnaVez() {
 
     setTimeout(() => {
         burbuja.classList.add("oculto");
-    }, 4500);
+    }, 8000);
 }
 
 function abrirDialogoLimpio() {
@@ -147,6 +147,7 @@ function terminarDeslizamiento() {
 
 dialogo.addEventListener("mousedown", (e) => {
     if (["INPUT", "SELECT", "TEXTAREA", "BUTTON", "OPTION"].includes(e.target.tagName)) return;
+    if (e.target.closest(".lienzo-tarjeta") || e.target.closest(".sticker-colocado")) return;
     e.preventDefault();
     iniciarDeslizamiento(e.clientX);
 });
@@ -156,6 +157,7 @@ window.addEventListener("mouseup", terminarDeslizamiento);
 
 dialogo.addEventListener("touchstart", (e) => {
     if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(e.target.tagName)) return;
+    if (e.target.closest(".lienzo-tarjeta") || e.target.closest(".sticker-colocado")) return;
     iniciarDeslizamiento(e.touches[0].clientX);
 }, { passive: true });
 window.addEventListener("touchmove", (e) => {
@@ -329,9 +331,135 @@ document.addEventListener("click", function(e) {
     }
 });
 
+dialogo.addEventListener("touchstart", (e) => {
+    if (["INPUT", "SELECT", "TEXTAREA", "BUTTON"].includes(e.target.tagName)) return;
+    if (e.target.closest(".lienzo-tarjeta")) return;
+    iniciarDeslizamiento(e.touches[0].clientX);
+}, { passive: true });
+
+// === LÓGICA DEL CREADOR DE TARJETAS (DÍA 24) ===
+    let stickerArrastrado = null;
+    let offsetStickerX = 0;
+    let offsetStickerY = 0;
+
+    // Cambiar título y fondo en tiempo real
+    dialogo.addEventListener("input", function(e) {
+        if (e.target.classList.contains("input-titulo-tarjeta")) {
+            const titulo = dialogo.querySelector(".texto-superior-tarjeta");
+            if (titulo) titulo.textContent = e.target.value;
+        }
+    });
+
+    dialogo.addEventListener("change", function(e) {
+        if (e.target.classList.contains("select-fondo-tarjeta")) {
+            const lienzo = dialogo.querySelector(".lienzo-tarjeta");
+            if (lienzo) {
+                lienzo.className = "lienzo-tarjeta " + e.target.value;
+            }
+        }
+    });
+
+    // Añadir sticker al hacer clic en su botón, limpiar o descargar PNG
+    dialogo.addEventListener("click", function(e) {
+        const btnSticker = e.target.closest(".btn-sticker");
+        if (btnSticker) {
+            const lienzo = dialogo.querySelector(".lienzo-tarjeta");
+            if (!lienzo) return;
+
+            const sticker = document.createElement("div");
+            sticker.className = "sticker-colocado";
+
+            // Posición inicial ligeramente aleatoria en el centro de la tarjeta
+            const posX = 70 + Math.floor(Math.random() * 140);
+            const posY = 65 + Math.floor(Math.random() * 90);
+            sticker.style.left = posX + "px";
+            sticker.style.top = posY + "px";
+
+            if (btnSticker.dataset.tipo === "img") {
+                const img = document.createElement("img");
+                img.src = btnSticker.dataset.src;
+                sticker.appendChild(img);
+            } else {
+                sticker.textContent = btnSticker.textContent.trim();
+            }
+
+            lienzo.appendChild(sticker);
+        }
+
+        // Limpiar todos los stickers
+        if (e.target.classList.contains("btn-limpiar-stickers")) {
+            dialogo.querySelectorAll(".sticker-colocado").forEach(el => el.remove());
+        }
+
+        // Descargar la tarjeta terminada como imagen PNG
+        if (e.target.classList.contains("btn-descargar-tarjeta")) {
+            const lienzo = dialogo.querySelector(".lienzo-tarjeta");
+            if (!lienzo || typeof html2canvas === "undefined") return;
+
+            html2canvas(lienzo, { backgroundColor: null, scale: 2 }).then(canvas => {
+                const enlace = document.createElement("a");
+                enlace.download = "Mi-Tarjeta-Navidad.png";
+                enlace.href = canvas.toDataURL("image/png");
+                enlace.click();
+            });
+        }
+    });
+
+    // Doble clic en un sticker para eliminarlo
+    dialogo.addEventListener("dblclick", function(e) {
+        const sticker = e.target.closest(".sticker-colocado");
+        if (sticker) sticker.remove();
+    });
+
+    // Arrastrar stickers con ratón o dedo dentro del lienzo
+    function iniciarMoverSticker(clientX, clientY, target) {
+        const sticker = target.closest(".sticker-colocado");
+        if (!sticker) return;
+        stickerArrastrado = sticker;
+        const rect = sticker.getBoundingClientRect();
+        offsetStickerX = clientX - rect.left;
+        offsetStickerY = clientY - rect.top;
+    }
+
+    function moverSticker(clientX, clientY) {
+        if (!stickerArrastrado) return;
+        const lienzo = stickerArrastrado.parentElement;
+        const rectLienzo = lienzo.getBoundingClientRect();
+
+        let nuevaX = clientX - rectLienzo.left - offsetStickerX;
+        let nuevaY = clientY - rectLienzo.top - offsetStickerY;
+
+        // Limita el movimiento para que no se salga de los bordes de la tarjeta
+        nuevaX = Math.max(-10, Math.min(nuevaX, rectLienzo.width - 40));
+        nuevaY = Math.max(-10, Math.min(nuevaY, rectLienzo.height - 40));
+
+        stickerArrastrado.style.left = nuevaX + "px";
+        stickerArrastrado.style.top = nuevaY + "px";
+    }
+
+    dialogo.addEventListener("mousedown", (e) => iniciarMoverSticker(e.clientX, e.clientY, e.target));
+    window.addEventListener("mousemove", (e) => moverSticker(e.clientX, e.clientY));
+    window.addEventListener("mouseup", () => { stickerArrastrado = null; });
+
+    dialogo.addEventListener("touchstart", (e) => {
+        iniciarMoverSticker(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+        if (stickerArrastrado) moverSticker(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    window.addEventListener("touchend", () => { stickerArrastrado = null; });
+
 for (var i = 0; i < algo.length; i++) {
     algo[i].addEventListener("click", function() {
+       
+        if (!this.dataset.abierta) {
+            this.dataset.abierta = "true";
+            this.classList.add("abierta");
+            this.textContent = "⭐ " + this.textContent.trim();
+        }
+       
         dialogo.classList.remove("modo-carta");
+        
         switch (this.getAttribute("data-dia")) {
             case "1":
                 dialogo.classList.add("modo-carta");
@@ -446,6 +574,12 @@ for (var i = 0; i < algo.length; i++) {
             case "23":
                 c = document.getElementById("c4");
                 dialogo.innerHTML = c.innerHTML;
+                abrirDialogoLimpio();
+                break;
+            case "24":
+                dialogo.classList.add("modo-carta"); // Usa todo el ancho limpio sin fondo de regalo detrás
+                var taller = document.getElementById("creador-tarjeta");
+                dialogo.innerHTML = taller.innerHTML;
                 abrirDialogoLimpio();
                 break;
         }
